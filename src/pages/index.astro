@@ -1,0 +1,575 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import site from '../content/settings/site.json';
+import { collection } from '../lib/content.js';
+
+const about = collection('about')[0];
+const expertise = collection('expertise');
+const initiatives = collection('initiatives');
+const projects = collection('projects');
+const recognition = collection('recognition');
+const writing = collection('writing');
+
+const recGroups = [
+  { key: 'Certification', title: 'Certifications' },
+  { key: 'Course', title: 'Courses & Trainings' },
+  { key: 'Recognition', title: 'Recognitions & Nominations' },
+].map((g) => ({ ...g, items: recognition.filter((r) => r.category === g.key) })).filter((g) => g.items.length);
+
+const navItems = [
+  { href: '#about', label: 'About' },
+  { href: '#expertise', label: 'Expertise' },
+  { href: '#initiatives', label: 'Initiatives' },
+  { href: '#projects', label: 'Projects' },
+  { href: '#recognition', label: 'Recognition' },
+  { href: '#writing', label: 'Writing' },
+];
+
+const recIcon = (category: string) => (category === 'Recognition' ? 'credly' : category === 'Course' ? 'coursera' : 'check');
+---
+
+<Base
+  title={`${site.name} — ${site.role}`}
+  description="Mesum Raza Hemani — Data Science & AI thought leader, founder of Karachi.AI (14,000+ members), and a business advocate turning analytics, AI and automation into decisions."
+>
+  <!-- ===================== NAV ===================== -->
+  <header class="nav" id="nav">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label={`${site.name} — home`}>
+        <span class="brand-mark">{site.shortName}</span>
+        <span class="brand-name">{site.name}<small>{site.role}</small></span>
+      </a>
+
+      <nav aria-label="Primary">
+        <ul class="nav-links" id="navLinks">
+          {navItems.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+        </ul>
+      </nav>
+
+      <a class="nav-cta" href="#contact">Let's talk <Icon name="arrow" size={16} /></a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
+        <Icon name="menu" size={22} class="ic-open" />
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ===================== HERO ===================== -->
+    <section class="hero" id="top">
+      <canvas class="hero-canvas" id="heroCanvas" aria-hidden="true"></canvas>
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <span class="hero-pill" data-reveal>
+              <span class="dot"></span> {site.eyebrow}
+            </span>
+            <h1 data-reveal style="--d:80ms">
+              <span class="line">{site.name.split(' ').slice(0, 2).join(' ')}</span>
+              <span class="line accent grad-text">{site.name.split(' ').slice(2).join(' ')}</span>
+            </h1>
+            <p class="hero-lead" data-reveal style="--d:150ms">
+              <span class="serif grad-text">{site.headline}</span>
+            </p>
+            <p class="hero-desc" data-reveal style="--d:220ms">{site.description}</p>
+
+            <div class="hero-actions" data-reveal style="--d:290ms">
+              <a class="btn btn-primary" href={site.primaryCta.url}>{site.primaryCta.label} <Icon name="arrow" size={18} /></a>
+              <a class="btn btn-ghost" href={site.secondaryCta.url}>{site.secondaryCta.label} <Icon name="mail" size={18} /></a>
+            </div>
+
+            <div class="hero-socials" data-reveal style="--d:350ms">
+              <span class="label">Find me on</span>
+              {site.socials.map((s) => (
+                <a class="icon-btn" href={s.url} target="_blank" rel="noopener noreferrer" aria-label={s.name} title={s.name}>
+                  <Icon name={s.icon} size={18} />
+                </a>
+              ))}
+            </div>
+          </div>
+
+          <div class="hero-visual" data-reveal style="--d:180ms">
+            <div class="portrait-stage">
+              <div class="portrait-wrap">
+                <div class="portrait">
+                  <img src={site.portrait} alt={`Portrait of ${site.name}`} width="760" height="878" fetchpriority="high" />
+                  <div class="portrait-caption">
+                    <div>
+                      <strong>{site.name}</strong>
+                      <span>{site.role}</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="float-chip a">
+                <span class="ic"><Icon name="sparkles" size={18} /></span>
+                <span><b>Karachi.AI</b><small>Founder · 14,000+ members</small></span>
+              </div>
+              <div class="float-chip b">
+                <span class="ic"><Icon name="chart" size={18} /></span>
+                <span><b>Tableau &amp; AWS</b><small>User Group Leader</small></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stats" data-reveal>
+          {site.stats.map((s) => (
+            <div class="stat">
+              <b data-count={s.value}>{s.value}</b>
+              <span>{s.label}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== MARQUEE ===================== -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        {[0, 1].map(() => (
+          <div class="marquee-item">
+            {site.marquee.map((m) => <span>{m}</span>)}
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- ===================== ABOUT ===================== -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="sec-head" data-reveal>
+          <span class="eyebrow"><em>01</em> {site.about.label}</span>
+          <h2 class="sec-title">{site.about.heading.split(' ').slice(0, -1).join(' ')} <span class="serif grad-text">{site.about.heading.split(' ').slice(-1)}</span></h2>
+        </div>
+
+        <div class="about-grid">
+          <div data-reveal>
+            <p class="about-lead">{site.about.lead}</p>
+            <div class="prose" set:html={about?.html ?? ''} />
+          </div>
+
+          <aside class="facts" data-reveal style="--d:120ms">
+            <dl style="margin:0">
+              {site.about.facts.map((f) => (
+                <div class="fact">
+                  <dt>{f.label}</dt>
+                  <dd>{f.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== EXPERTISE ===================== -->
+    <section class="section" id="expertise">
+      <div class="container">
+        <div class="sec-head" data-reveal>
+          <span class="eyebrow"><em>02</em> {site.expertise.label}</span>
+          <h2 class="sec-title">{site.expertise.heading.split(' ').slice(0, -1).join(' ')} <span class="serif grad-text">{site.expertise.heading.split(' ').slice(-1)}</span></h2>
+          <p class="sec-intro">{site.expertise.intro}</p>
+        </div>
+
+        <div class="cards-4">
+          {expertise.map((x, i) => (
+            <article class="xcard" data-reveal style={`--d:${i * 90}ms`}>
+              <span class="num">0{i + 1}</span>
+              <span class="xcard-ic"><Icon name={x.icon ?? 'sparkles'} size={26} /></span>
+              <h3>{x.title}</h3>
+              <p>{x.description}</p>
+              <div class="chips">
+                {(x.skills ?? []).map((s: string) => <span class="chip">{s}</span>)}
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== INITIATIVES ===================== -->
+    <section class="section" id="initiatives">
+      <div class="container">
+        <div class="sec-head" data-reveal>
+          <span class="eyebrow"><em>03</em> {site.initiatives.label}</span>
+          <h2 class="sec-title">{site.initiatives.heading.split(' ').slice(0, -1).join(' ')} <span class="serif grad-text">{site.initiatives.heading.split(' ').slice(-1)}</span></h2>
+          <p class="sec-intro">{site.initiatives.intro}</p>
+        </div>
+
+        <div class="init-list">
+          {initiatives.map((it, i) => (
+            <a class="init-card" href={it.link} target="_blank" rel="noopener noreferrer" data-reveal style={`--d:${i * 90}ms`}>
+              <span class="init-logo">
+                <img src={it.logo} alt={`${it.title} logo`} width="92" height="92" loading="lazy" />
+              </span>
+              <span class="init-body">
+                <span class="init-tag">{it.tagline}</span>
+                <h3>{it.title}</h3>
+                <p>{it.description}</p>
+              </span>
+              <span class="link-arrow">{it.linkLabel ?? 'Learn more'} <Icon name="arrow" size={16} /></span>
+            </a>
+          ))}
+        </div>
+
+        <div class="photo-band">
+          <figure data-reveal>
+            <img src="/media/photo-talk.jpg" alt="Mesum Raza Hemani speaking to a packed auditorium" width="1400" height="640" loading="lazy" />
+            <figcaption><span>On stage</span> Sharing ideas with a packed house</figcaption>
+          </figure>
+          <figure data-reveal style="--d:120ms">
+            <img src="/media/photo-meetup.jpg" alt="Tableau User Group Karachi meetup group photo" width="1400" height="578" loading="lazy" />
+            <figcaption><span>In the community</span> Tableau User Group Karachi</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PROJECTS ===================== -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="sec-head" data-reveal>
+          <span class="eyebrow"><em>04</em> {site.projects.label}</span>
+          <h2 class="sec-title">{site.projects.heading.split(' ').slice(0, -1).join(' ')} <span class="serif grad-text">{site.projects.heading.split(' ').slice(-1)}</span></h2>
+          <p class="sec-intro">{site.projects.intro}</p>
+        </div>
+
+        <div class="proj-grid">
+          {projects.map((p, i) => (
+            <a class="pcard" href={p.link} target="_blank" rel="noopener noreferrer" data-reveal style={`--d:${i * 90}ms`}>
+              <span class="pcard-media">
+                <img src={p.image} alt={`${p.title} preview`} loading="lazy" />
+                <span class="cat">{p.category}</span>
+              </span>
+              <span class="pcard-body">
+                <h3>{p.title}</h3>
+                <p>{p.description}</p>
+                <span class="link-arrow">View dashboard <Icon name="arrow" size={15} /></span>
+              </span>
+            </a>
+          ))}
+        </div>
+
+        <div class="proj-more" data-reveal>
+          <a class="btn btn-ghost" href="https://public.tableau.com/profile/mesum.raza" target="_blank" rel="noopener noreferrer">
+            Explore the full Tableau Public profile <Icon name="arrow" size={17} />
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== RECOGNITION ===================== -->
+    <section class="section" id="recognition">
+      <div class="container">
+        <div class="sec-head" data-reveal>
+          <span class="eyebrow"><em>05</em> {site.recognition.label}</span>
+          <h2 class="sec-title">{site.recognition.heading.split(' ').slice(0, -1).join(' ')} <span class="serif grad-text">{site.recognition.heading.split(' ').slice(-1)}</span></h2>
+          <p class="sec-intro">{site.recognition.intro}</p>
+        </div>
+
+        {recGroups.map((g) => (
+          <div class="rec-group">
+            <h3 class="rec-group-title" data-reveal>{g.title}</h3>
+            <div class="rec-grid">
+              {g.items.map((r, i) => (
+                <article class="rcard" data-reveal style={`--d:${i * 70}ms`}>
+                  <span class="badge"><Icon name={recIcon(r.category)} size={20} /></span>
+                  <span class="issuer">{r.issuer}</span>
+                  <h3>{r.title}</h3>
+                  <p>{r.description}</p>
+                  {r.link && (
+                    <a href={r.link} target="_blank" rel="noopener noreferrer">{r.linkLabel ?? 'Learn more'} <Icon name="arrow" size={14} /></a>
+                  )}
+                </article>
+              ))}
+            </div>
+          </div>
+        ))}
+
+        <div class="rec-actions" data-reveal>
+          <p>It doesn't end here — explore more certifications and awards on Credly and Coursera.</p>
+          <div class="btns">
+            <a class="btn btn-ghost" href="https://www.credly.com/users/mesumrazahemani" target="_blank" rel="noopener noreferrer">Credly profile <Icon name="arrow" size={16} /></a>
+            <a class="btn btn-ghost" href="https://www.coursera.org/user/e2c0cc8e7eb56bc8195fc27ede7f0dd8" target="_blank" rel="noopener noreferrer">Coursera profile <Icon name="arrow" size={16} /></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== WRITING ===================== -->
+    <section class="section" id="writing">
+      <div class="container">
+        <div class="sec-head" data-reveal>
+          <span class="eyebrow"><em>06</em> {site.writing.label}</span>
+          <h2 class="sec-title">{site.writing.heading.split(' ').slice(0, -1).join(' ')} <span class="serif grad-text">{site.writing.heading.split(' ').slice(-1)}</span></h2>
+          <p class="sec-intro">{site.writing.intro}</p>
+        </div>
+
+        <div class="writing-grid">
+          {writing.map((w, i) => (
+            <a class="wcard" href={w.link} target="_blank" rel="noopener noreferrer" data-reveal style={`--d:${i * 70}ms`}>
+              <span class="date">{w.date}</span>
+              <h3>{w.title}</h3>
+              <p>{w.description}</p>
+              <span class="read">Read on LinkedIn <Icon name="arrow" size={15} /></span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CONTACT ===================== -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-grid">
+          <div class="contact-copy" data-reveal>
+            <span class="eyebrow"><em>07</em> {site.contact.label}</span>
+            <h2 class="sec-title">{site.contact.heading.split(' ').slice(0, -1).join(' ')} <span class="serif grad-text">{site.contact.heading.split(' ').slice(-1)}</span></h2>
+            <p>{site.contact.text}</p>
+
+            <div class="social-list">
+              {site.socials.map((s) => (
+                <a class="social-row" href={s.url} target="_blank" rel="noopener noreferrer">
+                  <span class="ic"><Icon name={s.icon} size={19} /></span>
+                  <b>{s.name}</b>
+                  <span>Connect <Icon name="arrow" size={13} style="vertical-align:-2px" /></span>
+                </a>
+              ))}
+            </div>
+          </div>
+
+          <form class="contact-form" id="contactForm" data-reveal style="--d:120ms" novalidate>
+            <div class="form-row">
+              <div class="field">
+                <label for="cf-name">Your name</label>
+                <input id="cf-name" name="name" type="text" autocomplete="name" placeholder="Full name" required maxlength="120" />
+              </div>
+              <div class="field">
+                <label for="cf-email">Email</label>
+                <input id="cf-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required maxlength="180" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="cf-message">Message</label>
+              <textarea id="cf-message" name="message" placeholder="Tell me about the problem, the idea or the collaboration…" required minlength="10" maxlength="5000"></textarea>
+            </div>
+            <input class="hp" type="text" name="company_website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+            <div class="form-foot">
+              <span class="form-note">{site.contact.formNote}</span>
+              <button class="btn btn-primary" type="submit" id="cfSubmit">Send message <Icon name="send" size={17} /></button>
+            </div>
+            <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>{site.footer}</span>
+      <span style="display:flex;gap:18px;align-items:center">
+        <a href="#top" class="to-top">Back to top <Icon name="arrow" size={14} style="transform:rotate(-45deg)" /></a>
+      </span>
+    </div>
+  </footer>
+
+  <script>
+    // ---------- Nav: scrolled state + mobile toggle ----------
+    const nav = document.getElementById('nav')!;
+    const toggle = document.getElementById('navToggle')!;
+    const links = document.getElementById('navLinks')!;
+    const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    toggle.addEventListener('click', () => {
+      const open = links.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.innerHTML = open
+        ? '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>'
+        : '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
+    });
+    links.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => links.classList.remove('open')));
+
+    // Active link highlighting
+    const navAnchors = [...links.querySelectorAll('a')];
+    const sections = navAnchors.map((a) => document.querySelector(a.getAttribute('href')!)).filter(Boolean) as Element[];
+    const spy = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (!e.isIntersecting) return;
+          navAnchors.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === `#${e.target.id}`));
+        });
+      },
+      { rootMargin: '-40% 0px -55% 0px' }
+    );
+    sections.forEach((s) => spy.observe(s));
+
+    // ---------- Scroll reveal ----------
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const revealEls = document.querySelectorAll('[data-reveal]');
+    if (reduce) {
+      revealEls.forEach((el) => el.classList.add('in'));
+    } else {
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add('in');
+              io.unobserve(e.target);
+            }
+          });
+        },
+        { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+      );
+      revealEls.forEach((el) => io.observe(el));
+    }
+
+    // ---------- Card spotlight ----------
+    document.querySelectorAll<HTMLElement>('.xcard').forEach((card) => {
+      card.addEventListener('pointermove', (ev) => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${ev.clientX - r.left}px`);
+        card.style.setProperty('--my', `${ev.clientY - r.top}px`);
+      });
+    });
+
+    // ---------- Stat count-up ----------
+    const counters = document.querySelectorAll<HTMLElement>('[data-count]');
+    const animateCount = (el: HTMLElement) => {
+      const raw = el.dataset.count ?? '';
+      const m = raw.match(/^([\d,]+)(.*)$/);
+      if (!m) return;
+      const target = parseInt(m[1].replace(/,/g, ''), 10);
+      const suffix = m[2] ?? '';
+      const withCommas = m[1].includes(',');
+      if (raw.startsWith('20') && !withCommas) return; // leave years alone
+      const dur = 1400;
+      const t0 = performance.now();
+      const tick = (t: number) => {
+        const p = Math.min(1, (t - t0) / dur);
+        const eased = 1 - Math.pow(1 - p, 3);
+        const val = Math.round(target * eased);
+        el.textContent = (withCommas ? val.toLocaleString('en-US') : String(val)) + suffix;
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    };
+    if (!reduce && counters.length) {
+      const cio = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              animateCount(e.target as HTMLElement);
+              cio.unobserve(e.target);
+            }
+          });
+        },
+        { threshold: 0.6 }
+      );
+      counters.forEach((c) => cio.observe(c));
+    }
+
+    // ---------- Hero canvas: flowing data field ----------
+    const canvas = document.getElementById('heroCanvas') as HTMLCanvasElement | null;
+    if (canvas && !reduce) {
+      const ctx = canvas.getContext('2d')!;
+      let w = 0, h = 0, raf = 0, visible = true;
+      const mouse = { x: -9999, y: -9999 };
+      const resize = () => {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const rect = canvas.getBoundingClientRect();
+        w = rect.width; h = rect.height;
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      };
+      resize();
+      window.addEventListener('resize', resize);
+      window.addEventListener('pointermove', (e) => {
+        const r = canvas.getBoundingClientRect();
+        mouse.x = e.clientX - r.left;
+        mouse.y = e.clientY - r.top;
+      });
+      const start = performance.now();
+      const draw = (now: number) => {
+        if (!visible) return;
+        const t = (now - start) / 1000;
+        ctx.clearRect(0, 0, w, h);
+        const gap = 30;
+        const cols = Math.ceil(w / gap) + 1;
+        const rows = Math.ceil(h / gap) + 1;
+        for (let i = 0; i < cols; i++) {
+          for (let j = 0; j < rows; j++) {
+            const x = i * gap;
+            const y = j * gap;
+            const wave = Math.sin(x * 0.012 + t * 0.55) * Math.cos(y * 0.016 - t * 0.4);
+            const d = Math.hypot(x - mouse.x, y - mouse.y);
+            const near = Math.max(0, 1 - d / 170);
+            const a = 0.08 + Math.max(0, wave) * 0.3 + near * 0.55;
+            const r = 1 + Math.max(0, wave) * 1.1 + near * 1.6;
+            const hue = 168 + Math.sin(x * 0.006 + y * 0.008 + t * 0.15) * 28;
+            ctx.fillStyle = `hsla(${hue}, 82%, 68%, ${a})`;
+            ctx.beginPath();
+            ctx.arc(x, y, r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+        raf = requestAnimationFrame(draw);
+      };
+      raf = requestAnimationFrame(draw);
+      document.addEventListener('visibilitychange', () => {
+        visible = !document.hidden;
+        if (visible) raf = requestAnimationFrame(draw);
+        else cancelAnimationFrame(raf);
+      });
+    }
+
+    // ---------- Contact form ----------
+    const form = document.getElementById('contactForm') as HTMLFormElement | null;
+    if (form) {
+      const status = document.getElementById('formStatus')!;
+      const btn = document.getElementById('cfSubmit') as HTMLButtonElement;
+      form.addEventListener('submit', async (ev) => {
+        ev.preventDefault();
+        status.classList.remove('error');
+        const fd = new FormData(form);
+        const payload = {
+          name: String(fd.get('name') ?? '').trim(),
+          email: String(fd.get('email') ?? '').trim(),
+          message: String(fd.get('message') ?? '').trim(),
+          company_website: String(fd.get('company_website') ?? ''),
+        };
+        if (!payload.name || !payload.email || payload.message.length < 10) {
+          status.textContent = 'Please fill in your name, a valid email and a message.';
+          status.classList.add('error');
+          return;
+        }
+        btn.disabled = true;
+        btn.style.opacity = '0.7';
+        status.textContent = 'Sending…';
+        try {
+          const res = await fetch('/api/contact', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) throw new Error(data.error || 'Something went wrong.');
+          status.textContent = "Thanks — your message is in. I'll be in touch soon.";
+          form.reset();
+        } catch (err) {
+          status.textContent = (err as Error).message || 'Could not send right now. Please try again later.';
+          status.classList.add('error');
+        } finally {
+          btn.disabled = false;
+          btn.style.opacity = '';
+        }
+      });
+    }
+  </script>
+</Base>

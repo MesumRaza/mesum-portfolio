@@ -1,0 +1,79 @@
+{
+  "name": "Mesum Raza Hemani",
+  "shortName": "MRH",
+  "role": "Data Science & AI Thought Leader",
+  "eyebrow": "Data Science · AI · Analytics Leadership",
+  "headline": "Turning data into decisions, and AI into impact.",
+  "description": "Business advocate, analytics leader and founder of Karachi.AI — building the data and AI talent, communities and systems that move organisations forward.",
+  "portrait": "/media/portrait.jpg",
+  "primaryCta": { "label": "Explore my work", "url": "#projects" },
+  "secondaryCta": { "label": "Let's talk", "url": "#contact" },
+  "stats": [
+    { "value": "14,000+", "label": "Karachi.AI community members" },
+    { "value": "10+", "label": "Years in data, analytics & AI" },
+    { "value": "2017", "label": "Karachi.AI founded" },
+    { "value": "2016", "label": "Tableau User Group founded" }
+  ],
+  "marquee": [
+    "Tableau",
+    "AWS",
+    "Python",
+    "SQL",
+    "Generative AI",
+    "Machine Learning",
+    "Data Warehousing",
+    "Data Engineering",
+    "Business Intelligence"
+  ],
+  "about": {
+    "label": "About",
+    "heading": "A verbose statement",
+    "lead": "A data science and business intelligence professional passionate about leveraging AI for innovation and advancing thought leadership in analytics.",
+    "facts": [
+      { "label": "Founder", "value": "Karachi.AI — Pakistan's largest applied AI community" },
+      { "label": "Qualification", "value": "ACCA Professional · Oxford Brookes University" },
+      { "label": "Experience", "value": "10+ years across analytics, BI & data science" },
+      { "label": "Advocacy", "value": "Advisor, ACCA Tech Committee" },
+      { "label": "Industry", "value": "NBP Fund Management · mutual funds & financial services" }
+    ]
+  },
+  "expertise": {
+    "label": "Expertise",
+    "heading": "Where I create value",
+    "intro": "Four disciplines, one goal: make technology legible, useful and decisive for the business."
+  },
+  "initiatives": {
+    "label": "Initiatives",
+    "heading": "I love creating communities",
+    "intro": "Initiatives that cultivate the next generation of data and AI literate talent — across the city, the country and the globe."
+  },
+  "projects": {
+    "label": "Projects",
+    "heading": "Work that speaks in numbers",
+    "intro": "Selected visual analytics work, built in Tableau Public. Explore the full collection on my profile."
+  },
+  "recognition": {
+    "label": "Recognition",
+    "heading": "Certifications, courses & honours",
+    "intro": "A commitment to staying at the forefront of AI and data science — and being recognised for it."
+  },
+  "writing": {
+    "label": "Writing",
+    "heading": "Thoughts that make a difference",
+    "intro": "Sharp, plain-spoken takes on technology, policy, education and finance — published on LinkedIn and read by 13K+ followers."
+  },
+  "contact": {
+    "label": "Contact",
+    "heading": "Let's synergize.",
+    "text": "Have a data problem, an AI idea, or a community to build? Send a note — every great collaboration starts with a good conversation.",
+    "formNote": "This form goes straight to my inbox. I usually reply within a couple of days."
+  },
+  "socials": [
+    { "name": "LinkedIn", "icon": "linkedin", "url": "https://www.linkedin.com/in/mesumrazahemani/" },
+    { "name": "GitHub", "icon": "github", "url": "https://github.com/mesumraza" },
+    { "name": "Tableau Public", "icon": "tableau", "url": "https://public.tableau.com/profile/mesum.raza" },
+    { "name": "Credly", "icon": "credly", "url": "https://www.credly.com/users/mesumrazahemani" },
+    { "name": "Coursera", "icon": "coursera", "url": "https://www.coursera.org/user/e2c0cc8e7eb56bc8195fc27ede7f0dd8" }
+  ],
+  "footer": "© 2024–2026 Mesum Raza Hemani. All rights reserved."
+}

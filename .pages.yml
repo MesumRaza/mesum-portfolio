@@ -1,0 +1,312 @@
+# Pages CMS configuration — edit everything on the site from https://app.pagescms.org
+# Each change is committed to GitHub, which triggers a Cloudflare deploy.
+
+media:
+  input: public/media
+  output: /media
+
+content:
+  - name: settings
+    label: Site settings (hero, sections, socials, contact)
+    type: file
+    path: src/content/settings/site.json
+    operations: false
+    fields:
+      - name: name
+        label: Full name
+        type: string
+        required: true
+      - name: shortName
+        label: Logo initials
+        type: string
+      - name: role
+        label: Role / tagline under the logo
+        type: string
+      - name: eyebrow
+        label: Hero eyebrow (small pill above the name)
+        type: string
+      - name: headline
+        label: Hero headline (italic accent line)
+        type: string
+      - name: description
+        label: Hero description
+        type: text
+      - name: portrait
+        label: Hero portrait image
+        type: image
+      - name: primaryCta
+        label: Primary button
+        type: object
+        fields:
+          - name: label
+            type: string
+          - name: url
+            type: string
+      - name: secondaryCta
+        label: Secondary button
+        type: object
+        fields:
+          - name: label
+            type: string
+          - name: url
+            type: string
+      - name: stats
+        label: Hero stats
+        type: object
+        list: true
+        fields:
+          - name: value
+            label: Number (e.g. 14,000+)
+            type: string
+          - name: label
+            type: string
+      - name: marquee
+        label: Scrolling skills strip
+        type: string
+        list: true
+      - name: about
+        label: About section
+        type: object
+        fields:
+          - name: label
+            type: string
+          - name: heading
+            type: string
+          - name: lead
+            type: text
+          - name: facts
+            label: "At a glance facts"
+            type: object
+            list: true
+            fields:
+              - name: label
+                type: string
+              - name: value
+                type: string
+      - name: expertise
+        label: Expertise section headings
+        type: object
+        fields:
+          - name: label
+            type: string
+          - name: heading
+            type: string
+          - name: intro
+            type: text
+      - name: initiatives
+        label: Initiatives section headings
+        type: object
+        fields:
+          - name: label
+            type: string
+          - name: heading
+            type: string
+          - name: intro
+            type: text
+      - name: projects
+        label: Projects section headings
+        type: object
+        fields:
+          - name: label
+            type: string
+          - name: heading
+            type: string
+          - name: intro
+            type: text
+      - name: recognition
+        label: Recognition section headings
+        type: object
+        fields:
+          - name: label
+            type: string
+          - name: heading
+            type: string
+          - name: intro
+            type: text
+      - name: writing
+        label: Writing section headings
+        type: object
+        fields:
+          - name: label
+            type: string
+          - name: heading
+            type: string
+          - name: intro
+            type: text
+      - name: contact
+        label: Contact section copy
+        type: object
+        fields:
+          - name: label
+            type: string
+          - name: heading
+            type: string
+          - name: text
+            type: text
+          - name: formNote
+            type: text
+      - name: socials
+        label: Social & profile links
+        type: object
+        list: true
+        fields:
+          - name: name
+            type: string
+          - name: icon
+            type: select
+            options:
+              values: [linkedin, github, tableau, credly, coursera, mail]
+          - name: url
+            type: string
+      - name: footer
+        label: Footer line
+        type: string
+
+  - name: about
+    label: About — full statement
+    type: file
+    path: src/content/about/index.md
+    operations: false
+    fields:
+      - name: body
+        label: Statement text (rich text)
+        type: rich-text
+
+  - name: expertise
+    label: Expertise cards
+    type: collection
+    path: src/content/expertise
+    filename: '{primary}.md'
+    view:
+      fields: [title, order]
+      default: { sort: order, order: asc }
+    fields:
+      - name: title
+        type: string
+        required: true
+      - name: icon
+        label: Icon
+        type: select
+        options:
+          values: [chart, database, brain, sparkles]
+      - name: order
+        label: Display order
+        type: number
+      - name: description
+        type: text
+      - name: skills
+        label: Skill chips
+        type: string
+        list: true
+
+  - name: initiatives
+    label: Initiatives
+    type: collection
+    path: src/content/initiatives
+    filename: '{primary}.md'
+    view:
+      fields: [title, order, tagline]
+      default: { sort: order, order: asc }
+    fields:
+      - name: title
+        type: string
+        required: true
+      - name: order
+        label: Display order
+        type: number
+      - name: tagline
+        label: Small tag line above the title
+        type: string
+      - name: logo
+        type: image
+      - name: link
+        type: string
+      - name: linkLabel
+        label: Link button text
+        type: string
+      - name: description
+        type: text
+
+  - name: projects
+    label: Projects
+    type: collection
+    path: src/content/projects
+    filename: '{primary}.md'
+    view:
+      fields: [title, category, order]
+      default: { sort: order, order: asc }
+    fields:
+      - name: title
+        type: string
+        required: true
+      - name: category
+        type: string
+      - name: order
+        label: Display order
+        type: number
+      - name: image
+        type: image
+      - name: link
+        type: string
+      - name: description
+        type: text
+
+  - name: recognition
+    label: Recognition (certifications, courses, honours)
+    type: collection
+    path: src/content/recognition
+    filename: '{primary}.md'
+    view:
+      fields: [title, category, issuer, order]
+      default: { sort: order, order: asc }
+    fields:
+      - name: title
+        type: string
+        required: true
+      - name: category
+        type: select
+        options:
+          values:
+            - { value: Certification, label: Certification }
+            - { value: Course, label: Course & Training }
+            - { value: Recognition, label: Recognition / Honour }
+      - name: issuer
+        label: Issuing organisation
+        type: string
+      - name: order
+        label: Display order
+        type: number
+      - name: link
+        type: string
+      - name: linkLabel
+        label: Link text
+        type: string
+      - name: description
+        type: text
+
+  - name: writing
+    label: Writing (LinkedIn articles)
+    type: collection
+    path: src/content/writing
+    filename: '{primary}.md'
+    view:
+      fields: [title, date, order]
+      default: { sort: order, order: asc }
+    fields:
+      - name: title
+        type: string
+        required: true
+      - name: date
+        label: Display date (e.g. Nov 2026)
+        type: string
+      - name: order
+        label: Display order
+        type: number
+      - name: link
+        type: string
+      - name: description
+        type: text
+
+settings:
+  content:
+    merge: true
