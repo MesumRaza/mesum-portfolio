@@ -11,6 +11,10 @@ concurrency:
 
 jobs:
   deploy:
+    # Only runs once the repository secrets exist (Settings → Secrets and variables → Actions):
+    #   CLOUDFLARE_API_TOKEN  — scoped token: Workers Scripts:Edit + D1:Edit
+    #   CLOUDFLARE_ACCOUNT_ID — 164c2b1c0ccc7068aefad04366768c19
+    if: ${{ secrets.CLOUDFLARE_API_TOKEN != '' && secrets.CLOUDFLARE_ACCOUNT_ID != '' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
