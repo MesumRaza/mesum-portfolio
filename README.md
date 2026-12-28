@@ -86,7 +86,9 @@ npx wrangler d1 execute mesum-portfolio-messages --remote --command "SELECT id, 
 
 ## Deployment
 
-- **Automatic:** any push to `main` runs `.github/workflows/deploy.yml` (needs repo secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`).
+- **Automatic (one-time setup, pick one):**
+  - **GitHub Actions:** add repo secrets `CLOUDFLARE_API_TOKEN` (scoped token with *Workers Scripts: Edit* + *D1: Edit*) and `CLOUDFLARE_ACCOUNT_ID` (`164c2b1c0ccc7068aefad04366768c19`) under *Settings → Secrets and variables → Actions*. Until they exist, the workflow skips cleanly (green, no deploy).
+  - **or Cloudflare Workers Builds:** Cloudflare dashboard → Workers & Pages → `mesum-portfolio` → Settings → Builds → connect `MesumRaza/mesum-portfolio`, build command `npm run build`, deploy command `npx wrangler deploy`. No tokens needed; every push (including Pages CMS saves) deploys.
 - **Manual:** `npm run deploy` from this folder with a logged-in Wrangler.
 - **Resources:** Worker `mesum-portfolio`, D1 `mesum-portfolio-messages` (`3711e05c-eb3f-402d-8019-91a57ec3f7eb`), assets served from `./dist`.
 
