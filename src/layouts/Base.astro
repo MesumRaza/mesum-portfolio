@@ -14,20 +14,25 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://mesum-portf
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="author" content="Mesum Raza Hemani" />
-    <meta name="theme-color" content="#060910" />
+    <meta name="theme-color" content="#f6f7fb" />
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <script is:inline>
+      // Light is the default; a visitor who explicitly picks dark keeps it.
       (function () {
         try {
-          if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light';
+          if (localStorage.getItem('theme') === 'dark') {
+            document.documentElement.removeAttribute('data-theme');
+            var m = document.querySelector('meta[name="theme-color"]');
+            if (m) m.setAttribute('content', '#060910');
+          }
         } catch (e) {}
       })();
     </script>

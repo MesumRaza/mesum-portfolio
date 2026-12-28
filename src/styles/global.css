@@ -243,6 +243,7 @@ p {
 :root[data-theme='light'] .brand-mark {
   color: #fff;
 }
+/* Dark is opt-in via the toggle: :root without data-theme */
 .brand-name {
   font-size: 1rem;
   white-space: nowrap;
